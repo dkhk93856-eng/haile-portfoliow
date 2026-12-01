@@ -1,428 +1,255 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HO University | Student Management System</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            font-family: 'Poppins', 'Segoe UI', sans-serif;
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .header {
-            background: white;
-            padding: 15px 25px;
-            border-radius: 12px;
-            margin-bottom: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .logo-icon {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, #1f6e9c, #0e5a83);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: white;
-        }
-
-        .logo-text h1 {
-            color: #1f6e9c;
-            font-size: 1.5rem;
-        }
-
-        .logo-text p {
-            font-size: 0.65rem;
-            color: #6c8eae;
-        }
-
-        .nav a {
-            margin-left: 20px;
-            text-decoration: none;
-            color: #2c5a7a;
-            font-weight: 500;
-        }
-
-        .nav a:hover {
-            color: #1f6e9c;
-        }
-
-        .main {
-            display: flex;
-            gap: 20px;
-        }
-
-        .sidebar {
-            width: 280px;
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            overflow: hidden;
-        }
-
-        .sidebar-header {
-            background: linear-gradient(135deg, #1f6e9c, #0e5a83);
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
-
-        .sidebar-header h3 {
-            font-size: 1rem;
-            margin-bottom: 5px;
-        }
-
-        .sidebar-header p {
-            font-size: 0.7rem;
-            opacity: 0.9;
-        }
-
-        .sidebar-menu {
-            list-style: none;
-            padding: 10px 0;
-        }
-
-        .sidebar-menu li {
-            padding: 12px 20px;
-            margin: 5px 10px;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .sidebar-menu li i {
-            width: 25px;
-            font-size: 1.1rem;
-            color: #6c8eae;
-        }
-
-        .sidebar-menu li span {
-            flex: 1;
-            font-weight: 500;
-        }
-
-        .sidebar-menu li:hover {
-            background: #eef3fc;
-        }
-
-        .sidebar-menu li.active {
-            background: #1f6e9c;
-            color: white;
-        }
-
-        .sidebar-menu li.active i {
-            color: white;
-        }
-
-        .content {
-            flex: 1;
-            background: white;
-            border-radius: 16px;
-            padding: 25px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .welcome-banner {
-            background: linear-gradient(135deg, #1f6e9c, #0e5a83);
-            color: white;
-            padding: 25px;
-            border-radius: 16px;
-            margin-bottom: 25px;
-        }
-
-        .welcome-banner h2 {
-            font-size: 1.5rem;
-            margin-bottom: 5px;
-        }
-
-        .welcome-banner p {
-            opacity: 0.9;
-            font-size: 0.9rem;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-bottom: 25px;
-        }
-
-        .stat-card {
-            background: white;
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
-            padding: 20px;
-            text-align: center;
-            transition: 0.2s;
-            cursor: pointer;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
-        }
-
-        .stat-card i {
-            font-size: 2rem;
-            color: #1f6e9c;
-            margin-bottom: 10px;
-        }
-
-        .stat-card .stat-number {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: #0b2b3f;
-        }
-
-        .stat-card .stat-label {
-            font-size: 0.75rem;
-            color: #6c8eae;
-        }
-
-        .student-card {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
-            padding: 20px;
-            margin-bottom: 25px;
-        }
-
-        .student-card h3 {
-            color: #1f6e9c;
-            margin-bottom: 15px;
-            font-size: 1.1rem;
-        }
-
-        .student-info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 15px;
-        }
-
-        .info-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .info-item i {
-            width: 30px;
-            color: #1f6e9c;
-        }
-
-        .info-item .label {
-            font-size: 0.7rem;
-            color: #6c8eae;
-        }
-
-        .info-item .value {
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: #0b2b3f;
-        }
-
-        .quick-links h3 {
-            color: #1f6e9c;
-            margin-bottom: 15px;
-            font-size: 1.1rem;
-        }
-
-        .links-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 15px;
-        }
-
-        .link-card {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 15px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            cursor: pointer;
-            transition: 0.2s;
-            text-decoration: none;
-        }
-
-        .link-card:hover {
-            border-color: #1f6e9c;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-
-        .link-icon {
-            width: 45px;
-            height: 45px;
-            background: #eef3fc;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            color: #1f6e9c;
-        }
-
-        .link-info h4 {
-            color: #0b2b3f;
-            font-size: 0.9rem;
-        }
-
-        .link-info p {
-            color: #6c8eae;
-            font-size: 0.7rem;
-        }
-
-        .footer {
-            text-align: center;
-            margin-top: 25px;
-            padding-top: 15px;
-            border-top: 1px solid #e2e8f0;
-            font-size: 0.7rem;
-            color: #6c8eae;
-        }
-
-        @media (max-width: 850px) {
-            .main {
-                flex-direction: column;
-            }
-            .sidebar {
-                width: 100%;
-            }
-            .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-    </style>
+    <title>Haile Kenenisa Urgecha | Portfolio</title>
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Google Fonts (Inter & Fira Code) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <div class="logo">
-                <div class="logo-icon">HO</div>
-                <div class="logo-text">
-                    <h1>HO UNIVERSITY</h1>
-                    <p>Excellence in Education | Student Management System</p>
+
+    <!-- ==========================================
+         NAVIGATION BAR
+    =========================================== -->
+    <nav class="navbar">
+        <a href="#hero" class="logo">HK.dev</a>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact" class="btn-nav">Contact Me</a></li>
+        </ul>
+    </nav>
+
+    <!-- ==========================================
+         HERO SECTION
+    =========================================== -->
+    <section id="hero">
+        <div class="hero-background"></div>
+        
+        <div class="hero-container">
+            <!-- Left Side: Text Content -->
+            <div class="hero-content">
+                <p class="greeting">WELCOME TO MY PORTFOLIO</p>
+                <h1 class="name">Hi, I'm Haile<br><span>Kenenisa</span></h1>
+                <h2 class="title">Professional Web Developer</h2>
+                
+                <p class="summary">
+                    I am a passionate developer dedicated to building beautiful, responsive, and user-friendly web applications. I specialize in turning complex problems into simple, elegant digital solutions.
+                </p>
+
+                <!-- Tech Stack Badges -->
+                <div class="hero-specialties">
+                    <span><i class="fab fa-html5"></i> HTML5</span>
+                    <span><i class="fab fa-css3-alt"></i> CSS3</span>
+                    <span><i class="fab fa-js"></i> JavaScript</span>
+                    <span><i class="fab fa-react"></i> React</span>
+                </div>
+
+                <!-- Call to Action Buttons -->
+                <div class="hero-btns">
+                    <a href="#projects" class="btn primary-btn">View My Work <i class="fas fa-arrow-right"></i></a>
+                    <a href="#contact" class="btn outline-btn">Hire Me</a>
+                </div>
+
+                <!-- Social Links -->
+                <div class="hero-socials">
+                    <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
                 </div>
             </div>
-            <div class="nav">
-                <a href="index.html"><i class="fas fa-home"></i> Home</a>
-                <a href="#"><i class="fas fa-envelope"></i> Contact</a>
-            </div>
-        </div>
 
-        <div class="main">
-            <div class="sidebar">
-                <div class="sidebar-header">
-                    <h3><i class="fas fa-user-graduate"></i> STUDENT PORTAL</h3>
-                    <p>Haile Kenenisa Urgecha</p>
+            <!-- Right Side: Profile Image -->
+            <div class="hero-photo-container">
+                <div class="photo-decoration"></div>
+                <div class="hero-photo-frame">
+                    <img src="image.png" alt="Haile Kenenisa Profile" class="hero-profile-pic">
                 </div>
-                <ul class="sidebar-menu">
-                    <li class="active" onclick="window.location.href='index.html'"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></li>
-                    <li onclick="window.location.href='pages/application.html'"><i class="fas fa-file-alt"></i> <span>Application</span></li>
-                    <li onclick="window.location.href='pages/registration.html'"><i class="fas fa-edit"></i> <span>Registration</span></li>
-                    <li onclick="window.location.href='pages/course-audit.html'"><i class="fas fa-check-double"></i> <span>Course Audit</span></li>
-                    <li onclick="window.location.href='pages/cafe-service.html'"><i class="fas fa-mug-hot"></i> <span>Cafe Service</span></li>
-                    <li onclick="window.location.href='pages/placement.html'"><i class="fas fa-briefcase"></i> <span>Placement</span></li>
-                    <li onclick="window.location.href='pages/about-me.html'"><i class="fas fa-user-circle"></i> <span>About Me</span></li>
-                </ul>
-            </div>
-
-            <div class="content">
-                <div class="welcome-banner">
-                    <h2>Welcome back, Haile! 👋</h2>
-                    <p>Here's your academic summary and quick access to important services at HO University.</p>
-                </div>
-
-                <div class="stats-grid">
-                    <div class="stat-card" onclick="window.location.href='pages/course-audit.html'">
-                        <i class="fas fa-graduation-cap"></i>
-                        <div class="stat-number">3.85</div>
-                        <div class="stat-label">Current CGPA</div>
-                    </div>
-                    <div class="stat-card" onclick="window.location.href='pages/registration.html'">
-                        <i class="fas fa-book"></i>
-                        <div class="stat-number">6</div>
-                        <div class="stat-label">Active Courses</div>
-                    </div>
-                    <div class="stat-card" onclick="window.location.href='pages/placement.html'">
-                        <i class="fas fa-trophy"></i>
-                        <div class="stat-number">12</div>
-                        <div class="stat-label">Department Rank</div>
-                    </div>
-                    <div class="stat-card" onclick="window.location.href='pages/cafe-service.html'">
-                        <i class="fas fa-utensils"></i>
-                        <div class="stat-number">Active</div>
-                        <div class="stat-label">Cafe Status</div>
-                    </div>
-                </div>
-
-                <div class="student-card">
-                    <h3><i class="fas fa-id-card"></i> Student Information</h3>
-                    <div class="student-info-grid">
-                        <div class="info-item"><i class="fas fa-user"></i><div><div class="label">Full Name</div><div class="value">Haile Kenenisa Urgecha</div></div></div>
-                        <div class="info-item"><i class="fas fa-id-card"></i><div><div class="label">Student ID</div><div class="value">UGPR1479/16</div></div></div>
-                        <div class="info-item"><i class="fas fa-building"></i><div><div class="label">Department</div><div class="value">Software Engineering</div></div></div>
-                        <div class="info-item"><i class="fas fa-graduation-cap"></i><div><div class="label">Program</div><div class="value">BSc in Software Engineering</div></div></div>
-                        <div class="info-item"><i class="fas fa-calendar-alt"></i><div><div class="label">Year / Semester</div><div class="value">Year III, Semester II</div></div></div>
-                        <div class="info-item"><i class="fas fa-envelope"></i><div><div class="label">Email</div><div class="value">haile.k@ho.edu.et</div></div></div>
-                        <div class="info-item"><i class="fas fa-phone"></i><div><div class="label">Phone</div><div class="value">+251 912 345 678</div></div></div>
-                        <div class="info-item"><i class="fas fa-chart-line"></i><div><div class="label">Academic Standing</div><div class="value">Excellent</div></div></div>
-                    </div>
-                </div>
-
-                <div class="quick-links">
-                    <h3><i class="fas fa-link"></i> Quick Access</h3>
-                    <div class="links-grid">
-                        <a href="pages/application.html" class="link-card"><div class="link-icon"><i class="fas fa-file-alt"></i></div><div class="link-info"><h4>Student Application</h4><p>Submit new application</p></div></a>
-                        <a href="pages/registration.html" class="link-card"><div class="link-icon"><i class="fas fa-edit"></i></div><div class="link-info"><h4>Course Registration</h4><p>Register for courses</p></div></a>
-                        <a href="pages/course-audit.html" class="link-card"><div class="link-icon"><i class="fas fa-check-double"></i></div><div class="link-info"><h4>Course Audit</h4><p>View grades & results</p></div></a>
-                        <a href="pages/cafe-service.html" class="link-card"><div class="link-icon"><i class="fas fa-mug-hot"></i></div><div class="link-info"><h4>Cafe Service</h4><p>Register for meal plan</p></div></a>
-                        <a href="pages/placement.html" class="link-card"><div class="link-icon"><i class="fas fa-briefcase"></i></div><div class="link-info"><h4>Placement</h4><p>View your ranking</p></div></a>
-                        <a href="pages/about-me.html" class="link-card"><div class="link-icon"><i class="fas fa-user-circle"></i></div><div class="link-info"><h4>About Me</h4><p>View profile</p></div></a>
-                    </div>
-                </div>
-
-                <div class="footer">
-                    <i class="fas fa-shield-alt"></i> HO University - Student Information Management System | © 2026 All Rights Reserved
+                <div class="photo-caption">
+                    <span class="online-dot"></span> Available for work
                 </div>
             </div>
         </div>
-    </div>
+    </section>
+
+    <!-- ==========================================
+         ABOUT SECTION
+    =========================================== -->
+    <section id="about" class="section">
+        <h2 class="section-title">About <span>Me</span></h2>
+        
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Developing with Purpose</h3>
+                <p>
+                    Hello! I'm Haile, a developer based in Ethiopia. My journey in web development started with a curiosity about how websites work, and it has grown into a full-time passion. 
+                </p>
+                <p>
+                    I enjoy the challenge of creating seamless user experiences. Whether it's a simple landing page or a complex web application, I focus on writing clean code and designing intuitive interfaces.
+                </p>
+                
+                <div class="about-details">
+                    <div><i class="fas fa-map-marker-alt"></i> Addis Ababa, Ethiopia</div>
+                    <div><i class="fas fa-graduation-cap"></i> Computer Science</div>
+                    <div><i class="fas fa-code"></i> Full Stack Developer</div>
+                </div>
+            </div>
+
+            <div class="about-highlight">
+                <div class="highlight-icon"><i class="fas fa-rocket"></i></div>
+                <h3>My Mission</h3>
+                <p>To leverage technology to solve real-world problems and help businesses establish a strong, professional online presence.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SKILLS SECTION
+    =========================================== -->
+    <section id="skills" class="section">
+        <h2 class="section-title">My <span>Skills</span></h2>
+        
+        <div class="skills-grid">
+            <!-- Skill 1 -->
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fab fa-html5"></i></div>
+                <h3>HTML & CSS</h3>
+                <p>Building clean, semantic layouts and responsive designs.</p>
+                <div class="progress-bar"><div class="progress" style="width: 95%;"></div></div>
+            </div>
+
+            <!-- Skill 2 -->
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fab fa-js"></i></div>
+                <h3>JavaScript</h3>
+                <p>Creating interactive, dynamic, and functional web applications.</p>
+                <div class="progress-bar"><div class="progress" style="width: 85%;"></div></div>
+            </div>
+
+            <!-- Skill 3 -->
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fab fa-react"></i></div>
+                <h3>React.js</h3>
+                <p>Developing modern, component-based user interfaces.</p>
+                <div class="progress-bar"><div class="progress" style="width: 80%;"></div></div>
+            </div>
+
+            <!-- Skill 4 -->
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-database"></i></div>
+                <h3>Backend & DB</h3>
+                <p>Working with Node.js, Express, and MongoDB.</p>
+                <div class="progress-bar"><div class="progress" style="width: 75%;"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PROJECTS SECTION
+    =========================================== -->
+    <section id="projects" class="section">
+        <h2 class="section-title">Featured <span>Projects</span></h2>
+        <p class="section-intro">Here are some of the projects I have worked on recently.</p>
+
+        <div class="project-list">
+            
+            <!-- Project 1: FitTrack Pro -->
+            <div class="project-card">
+                <div class="project-image-container">
+                    <img src="fittruck.png.png" alt="FitTrack Pro Dashboard" class="project-img">
+                </div>
+                <div class="project-info">
+                    <p class="project-overline">WEB APPLICATION</p>
+                    <h3 class="project-title">FitTrack Pro</h3>
+                    <p class="project-description">
+                        A comprehensive fitness tracking dashboard that allows users to log workouts, track calories, and monitor their daily progress. Built with a focus on clean UI and data visualization.
+                    </p>
+                    <ul class="project-tech">
+                        <li>HTML/CSS</li>
+                        <li>JavaScript</li>
+                        <li>Chart.js</li>
+                    </ul>
+                    <div class="project-actions">
+                        <a href="#" class="btn-primary">Live Demo <i class="fas fa-external-link-alt"></i></a>
+                        <a href="#" class="link-btn">View Code <i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: Weather Forecast App -->
+            <div class="project-card">
+                <div class="project-image-container">
+                    <img src="Weather Forecast App Dashboard.png.png" alt="Weather Forecast App" class="project-img">
+                </div>
+                <div class="project-info">
+                    <p class="project-overline">API INTEGRATION</p>
+                    <h3 class="project-title">Weather Forecast App</h3>
+                    <p class="project-description">
+                        A real-time weather application that fetches data from a public API. It features a sleek dark-mode design, showing current conditions, a 7-day forecast, and detailed metrics like humidity and wind speed.
+                    </p>
+                    <ul class="project-tech">
+                        <li>JavaScript</li>
+                        <li>REST API</li>
+                        <li>CSS Flexbox</li>
+                    </ul>
+                    <div class="project-actions">
+                        <a href="#" class="btn-primary">Live Demo <i class="fas fa-external-link-alt"></i></a>
+                        <a href="#" class="link-btn">View Code <i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         CONTACT SECTION
+    =========================================== -->
+    <section id="contact" class="section">
+        <div class="contact-container">
+            <h2 class="contact-title">Let's Work Together</h2>
+            <p class="contact-text">
+                I'm always interested in hearing about new projects and opportunities. Whether you have a question or just want to say hi, feel free to reach out!
+            </p>
+            
+            <div class="contact-links">
+                <a href="mailto:haile@example.com" class="contact-item">
+                    <i class="fas fa-envelope"></i> haile@example.com
+                </a>
+                <a href="tel:+251900000000" class="contact-item">
+                    <i class="fas fa-phone-alt"></i> +251 900 000 000
+                </a>
+                <a href="https://t.me/yourusername" target="_blank" class="contact-item">
+                    <i class="fab fa-telegram-plane"></i> @haile_dev
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer class="footer">
+        <div class="socials">
+            <a href="#"><i class="fab fa-github"></i> GitHub</a>
+            <a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+        </div>
+        <p>Designed & Built by Haile Kenenisa Urgecha</p>
+        <p class="copyright">&copy; 2026 Haile Kenenisa. All Rights Reserved.</p>
+    </footer>
+
 </body>
 </html>
